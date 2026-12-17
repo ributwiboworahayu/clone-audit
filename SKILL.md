@@ -1,5 +1,5 @@
 ---
-name: dry-duplicate-audit
+name: clone-audit
 description: >-
   4-level duplicate code detector (Type-1 exact, Type-2 renamed/JetBrains-parity,
   Type-3 gapped/near-miss, and Type-4 semantic/behavioral candidates) plus safe

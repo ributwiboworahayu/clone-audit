@@ -50,12 +50,15 @@ python3 scripts/clone_audit.py src/ --min-lines 6 --min-tokens 28 --max-results 
 python3 scripts/clone_audit.py src/ --prod-only --semantic --format json
 ```
 
-### Install as Global CLI (`pipx` / `pip`)
+### Install as Global CLI (`pipx` / `uvx`)
 
 ```bash
-pipx install .
-# Then run anywhere:
-clone-audit src/ --prod-only --semantic --diff
+# Install permanently from GitHub
+pipx install git+https://github.com/ributwiboworahayu/clone-audit.git
+
+# Or run one-off without installing (via uv)
+uvx --from git+https://github.com/ributwiboworahayu/clone-audit.git \
+  clone-audit src/ --prod-only --semantic --diff
 ```
 
 ### Key Flags
@@ -72,18 +75,60 @@ clone-audit src/ --prod-only --semantic --diff
 | `--format` | `text` | Output format: `text` or `json` |
 | `--max-results` | `50` | Maximum clones printed |
 
-## Usage as an AI Coding Agent Skill
+## Install as an AI Coding Agent Skill
 
-This repository is also a ready-to-use **Agent Skill** (`SKILL.md` + `scripts/clone_audit.py`) compatible with Antigravity, Claude Code, Codex, and other `SKILL.md`-based agents:
+`clone-audit` ships as a standard **`SKILL.md` + `scripts/`** package compatible with **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, Windsurf**, and other Agent Skills-compatible tools.
+
+### 1. One-Command Install via `skills.sh` (Recommended)
 
 ```bash
-# Example: install into Antigravity / Gemini skills directory
-mkdir -p ~/.gemini/config/skills/dry-duplicate-audit
-cp SKILL.md ~/.gemini/config/skills/dry-duplicate-audit/
-cp -r scripts ~/.gemini/config/skills/dry-duplicate-audit/
+npx skills add ributwiboworahayu/clone-audit
 ```
 
-When invoked, the agent runs `clone_audit.py`, reads both sides of any **TYPE-4** semantic candidates to filter out coincidental framework overlap, and applies safe DRY refactoring while respecting module boundaries.
+Select your coding agent(s) when prompted, then restart your agent session.
+
+### 2. Manual Install (Per Agent)
+
+Clone once and copy into your agent's skill directory:
+
+```bash
+git clone --depth 1 https://github.com/ributwiboworahayu/clone-audit.git /tmp/clone-audit
+```
+
+Then pick your agent:
+
+**Antigravity / Gemini CLI (global):**
+```bash
+mkdir -p ~/.gemini/config/skills/clone-audit
+cp /tmp/clone-audit/SKILL.md ~/.gemini/config/skills/clone-audit/
+cp -r /tmp/clone-audit/scripts ~/.gemini/config/skills/clone-audit/
+```
+
+**Claude Code (global or project-local `.claude/skills/clone-audit`):**
+```bash
+mkdir -p ~/.claude/skills/clone-audit
+cp /tmp/clone-audit/SKILL.md ~/.claude/skills/clone-audit/
+cp -r /tmp/clone-audit/scripts ~/.claude/skills/clone-audit/
+```
+
+**Codex / Cursor / Generic `.agents` (project-local):**
+```bash
+mkdir -p .agents/skills/clone-audit
+cp /tmp/clone-audit/SKILL.md .agents/skills/clone-audit/
+cp -r /tmp/clone-audit/scripts .agents/skills/clone-audit/
+```
+
+Clean up `/tmp/clone-audit` and restart your agent session so it detects `clone-audit`.
+
+### 3. How to Use in Agent Chat
+
+Once installed, trigger it naturally or by skill name:
+
+- *"Run `clone-audit` on `src/` (`--prod-only --semantic`) and list the top real DRY refactors."*
+- *"Check my uncommitted changes for duplicates with `clone-audit --diff` before I commit."*
+- *"Verify whether the TYPE-4 semantic candidates in `modules/billing` are true logic duplicates."*
+
+When invoked, the agent runs `scripts/clone_audit.py`, inspects both sides of any **TYPE-4** semantic candidates to filter out coincidental framework overlap, and applies safe DRY refactoring while respecting module boundaries.
 
 ## Running Tests
 

@@ -24,13 +24,41 @@ Written in pure Python 3 stdlib — runs anywhere (Linux, macOS, Windows, CI/CD)
 - **C / C++** (`.c`, `.h`, `.cc`, `.cpp`, `.hpp`)
 - **C#** (`.cs`), **Swift** (`.swift`), **Dart** (`.dart`), **Ruby** (`.rb`)
 
-## Real-World Performance
+## Performance & Reproducible Benchmark
 
-Tested on a 717-file Rust + Laravel/Livewire monorepo:
+Tested on a 717-file production Rust + Laravel/Livewire monorepo:
 
 - **155 Rust files** (`--prod-only --semantic`): **~2.7s**
 - **562 PHP + Livewire Blade files** (`--prod-only --semantic`): **~2.4s**
 - **717 files monorepo (`--diff --semantic`)**: **~5.8s**
+
+Want to verify on your own machine? Run the built-in zero-dependency synthetic benchmark (generates 600 Rust/PHP/TS/Python files with seeded T1–T4 clones in a temp dir):
+
+```bash
+python3 scripts/benchmark.py
+# Or stress-test with more files:
+python3 scripts/benchmark.py --files 1500
+```
+
+Sample output (`Python 3.10.12`, Linux):
+
+```text
+clone-audit benchmark | Python 3.10.12 | Linux (8 CPUs)
+Generated 600 files (6,057 LOC) across Rust/PHP/TS/Python
+
+- Rust subset (--prod-only --semantic)
+  files=200 | time=0.13s | clones=190 (T1=0, T2=0, T3=190, T4=0)
+- PHP subset (--prod-only --semantic)
+  files=200 | time=0.11s | clones=120 (T1=0, T2=56, T3=0, T4=64)
+- Full multi-language corpus (--prod-only --semantic)
+  files=600 | time=0.21s | clones=310 (T1=0, T2=56, T3=190, T4=64)
+```
+
+Or time it directly on any local repository:
+
+```bash
+time python3 scripts/clone_audit.py /path/to/your-repo --prod-only --semantic
+```
 
 ## Usage (CLI)
 

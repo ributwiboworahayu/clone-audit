@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clone-audit"
+version = "0.1.0"
+description = "Zero-dependency 4-level duplicate code detector (Type-1/2/3/4) and AI coding agent skill"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["duplicate-code", "clone-detection", "dry", "static-analysis", "code-quality", "agent-skill"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+clone-audit = "clone_audit:main"
+
+[tool.setuptools]
+py-modules = ["clone_audit"]
+package-dir = { "" = "scripts" }

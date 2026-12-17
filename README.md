@@ -4,6 +4,8 @@ Zero-dependency **4-level duplicate code detector** and **AI coding agent skill*
 
 Written in pure Python 3 stdlib — runs anywhere (Linux, macOS, Windows, CI/CD) in ~2–3 seconds on medium-to-large monorepos.
 
+![clone-audit benchmark demo](assets/demo.png)
+
 ## Why `clone-audit`?
 
 | Level | Clone Type | Plain `jscpd` | JetBrains IDE | `clone-audit` |
@@ -26,13 +28,29 @@ Written in pure Python 3 stdlib — runs anywhere (Linux, macOS, Windows, CI/CD)
 
 ## Performance & Reproducible Benchmark
 
+### 1. Public Open-Source Repo (`BurntSushi/ripgrep` @ `3e85c6c`)
+
+Anyone can reproduce this exact benchmark on a real Rust codebase:
+
+```bash
+git clone --depth 1 https://github.com/BurntSushi/ripgrep.git /tmp/bench-ripgrep
+time python3 scripts/clone_audit.py /tmp/bench-ripgrep/crates --prod-only --semantic --max-results 6
+```
+
+Measured on Linux (`Python 3.10.12`, 8 CPUs):
+- **86 Rust files** -> **`2.18s`** (`2,498` clones: `T1=84`, `T2=1,893`, `T3=457`, `T4=64`)
+
+### 2. Private Production Monorepo Reference
+
 Tested on a 717-file production Rust + Laravel/Livewire monorepo:
 
 - **155 Rust files** (`--prod-only --semantic`): **~2.7s**
 - **562 PHP + Livewire Blade files** (`--prod-only --semantic`): **~2.4s**
 - **717 files monorepo (`--diff --semantic`)**: **~5.8s**
 
-Want to verify on your own machine? Run the built-in zero-dependency synthetic benchmark (generates 600 Rust/PHP/TS/Python files with seeded T1–T4 clones in a temp dir):
+### 3. Built-in Synthetic Multi-Language Benchmark
+
+Run the zero-dependency synthetic benchmark on your own machine (generates 600 Rust/PHP/TS/Python files with seeded T1–T4 clones in a temp dir):
 
 ```bash
 python3 scripts/benchmark.py
